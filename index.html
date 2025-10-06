@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestor de Tareas - Todo App</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- Librería de íconos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <!-- Axios (opcional, porque ya usas fetch) -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📋 Gestor de Tareas</h1>
+        <button id="btnNuevaTarea" class="btn btn-primary">
+          + Nueva Tarea
+        </button>
+      </header>
+      <div class="buscador-tarea">
+        <input
+          type="text"
+          id="inputBuscarTitulo"
+          placeholder="Buscar por título"
+        />
+        <button id="btnBuscarTitulo" class="btn btn-small btn-primary">
+          Buscar
+        </button>
+      </div>
+
+      <div class="table-container">
+        <table id="tablaTareas">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Título</th>
+              <th>Descripción</th>
+              <th>Prioridad</th>
+              <th>Fecha Vencimiento</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTareas">
+            <tr>
+              <td colspan="7" class="loading">Cargando tareas...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitulo">Nueva Tarea</h2>
+          <span class="close">&times;</span>
+        </div>
+        <form id="formTarea">
+          <div class="form-group">
+            <label for="titulo">Título *</label>
+            <input type="text" id="titulo" name="titulo" required />
+          </div>
+
+          <div class="form-group">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" rows="3"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="prioridad">Prioridad *</label>
+              <select id="prioridad" name="prioridad" required>
+                <option value="1">1 - Baja</option>
+                <option value="2">2 - Media</option>
+                <option value="3" selected>3 - Alta</option>
+                <option value="4">4 - Urgente</option>
+                <option value="5">5 - Crítica</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dueAt">Fecha de Vencimiento</label>
+              <input type="datetime-local" id="dueAt" name="dueAt" />
+            </div>
+          </div>
+
+          <div class="form-group" id="estadoGroup" style="display: none">
+            <label>
+              <input type="checkbox" id="isCompleted" name="isCompleted" />
+              Tarea Completada
+            </label>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="btnCancelar">
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tu script -->
+    <script src="app.js"></script>
+  </body>
+</html>

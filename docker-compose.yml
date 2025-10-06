@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  todo-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: todo-frontend:latest
+    ports:
+      - "5500:80"    # mapa puerto host 5500 -> container 80
+    restart: unless-stopped
+    environment:
+      - API_URL=https://todoapitest.juansegaliz.com/Todos
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - todo-net
+
+networks:
+  todo-net:
+    driver: bridge

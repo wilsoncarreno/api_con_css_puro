@@ -1,0 +1,11 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "description": "Frontend para gestionar tareas con API REST",
+  "scripts": {
+    "start": "http-server -p 80"
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  }
+}

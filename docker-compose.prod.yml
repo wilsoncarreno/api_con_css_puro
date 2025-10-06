@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  todo-app:
+    image: wilsoncarreno/todo-frontend:1.0   # Usa la imagen publicada en Docker Hub
+    ports:
+      - "5500:80"     # puerto local:contenedor
+    restart: unless-stopped
+    environment:
+      - API_URL=https://todoapitest.juansegaliz.com/Todos
+    networks:
+      - todo-net
+
+networks:
+  todo-net:
+    driver: bridge

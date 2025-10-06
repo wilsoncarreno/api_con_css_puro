@@ -1,0 +1,15 @@
+FROM node:18
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+RUN npm install -g http-server
+
+COPY . .
+
+EXPOSE 80
+
+CMD ["http-server", "-p", "80"]
